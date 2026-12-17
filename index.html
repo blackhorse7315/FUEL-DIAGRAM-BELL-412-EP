@@ -50,7 +50,7 @@
 <div class="notice"><strong>For familiarization only.</strong> These guided illustrations demonstrate the expected indications in the supplied revision. Synthetic N1 examples and animation timing are not aircraft predictions. The simulator is not a checklist, does not validate maintenance or powerplant operation, and does not establish current aircraft applicability. Refer to the approved aircraft-specific RFM/FMS and maintenance requirements. <a href="https://downloads.regulations.gov/FAA-2020-0921-0002/attachment_4.pdf" target="_blank" rel="noopener" style="color:var(--blue)">Reference copy, Rev. 37</a>.</div></section>
 <section id="reference" hidden><div class="detailgrid" id="componentCards"></div><div class="notice"><strong>Reference basis:</strong> Supplied Bell control-panel photo and BHT-412-FMS-29.2/29.3 manufacturer's data illustrations, Figure 4 sheets 1–2 and supplied burn-sequence figure. Configuration, actual valve scheduling, electrical test circuitry, fuel capacities, cautions and procedures require verification against the current aircraft-specific approved RFM/FMS and training material.</div></section>
 <div class="notice"><strong>Training use only.</strong> This independent schematic model is not an approved aircraft system simulation. Automatic crossfeed response is illustrated; interconnect NORM position and faults are manually demonstrated. Electrical logic, actual pressure response, quantity, capacity, burn time and emergency procedures are not validated. Do not use for flight, dispatch, maintenance or emergency decisions.</div>
-<footer class="footer"><span>Bell 412EP Fuel System · V1.4</span><span>Standalone offline HTML · Developed for systems familiarization</span></footer>
+<footer class="footer"><span>Bell 412EP Fuel System · V1.5</span><span>Standalone offline HTML · Developed for systems familiarization</span></footer>
 </main>
 <script>
 'use strict';
@@ -101,7 +101,28 @@ const C={bg:'#0d1927',text:'#dceaf3',muted:'#9bb2c4',line:'#476171',green:'#46e8
 function initCanvas(id,w,h){let cv=$(id),ratio=Math.min(devicePixelRatio||1,2);if(cv.width!==w*ratio||cv.height!==h*ratio){cv.width=w*ratio;cv.height=h*ratio}let c=cv.getContext('2d');c.setTransform(ratio,0,0,ratio,0,0);c.fillStyle='#0d1927';c.fillRect(0,0,w,h);return c}
 function label(c,t,x,y,size=13,color=C.text,align='center',weight=600){c.fillStyle=color;c.font=weight+' '+size+'px system-ui,sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillText(t,x,y)}
 function rect(c,x,y,w,h,fill,stroke=C.line,r=9){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1.6;c.stroke()}}
-function path(c,p,color,active=false,kind='feed'){c.save();c.strokeStyle=active?color:C.line;c.lineWidth=active?4:2.5;c.lineJoin='round';c.lineCap='round';c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();if(active&&moving&&kind!=='static'){c.strokeStyle='#d5fff5';c.lineWidth=2;c.setLineDash([5,17]);c.lineDashOffset=-phase;c.stroke()}c.restore()}
+function path(c,p,color,active=false,kind='feed'){c.save();c.strokeStyle=active?color:C.line;c.lineWidth=active?5.2:2.5;c.lineJoin='round';c.lineCap='round';c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();if(active&&moving&&kind!=='static'){c.strokeStyle='#f2fffc';c.lineWidth=3.3;c.setLineDash([10,12]);c.lineDashOffset=-phase;c.stroke()}c.restore()}
+// Bright directional pulse markers remain visible on short pipe sections at phone scale.
+function flowArrow(c,a,b,color,offset=0){
+ if(!moving)return;
+ const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(len<12)return;
+ const dxu=dx/len,dyu=dy/len,px=-dyu,py=dxu;
+ const head=Math.min(10,len*.34),tail=Math.min(7,len*.23);
+ const f=((phase/22+offset)%1+1)%1;
+ const distance=tail+(len-head-tail)*f,x=a[0]+dxu*distance,y=a[1]+dyu*distance;
+ const tip=[x+dxu*head,y+dyu*head],left=[x+px*5.4,y+py*5.4],right=[x-px*5.4,y-py*5.4],rear=[x-dxu*tail,y-dyu*tail];
+ c.save();c.lineJoin='round';c.lineCap='round';c.beginPath();c.moveTo(rear[0],rear[1]);c.lineTo(x,y);c.strokeStyle=color;c.lineWidth=5;c.stroke();
+ c.beginPath();c.moveTo(...tip);c.lineTo(...left);c.lineTo(...right);c.closePath();c.fillStyle='#ffffff';c.shadowColor=color;c.shadowBlur=6;c.fill();c.shadowBlur=0;c.strokeStyle='#102231';c.lineWidth=1.2;c.stroke();c.restore();
+}
+function engineFlowMarkers(c,x,active,col){
+ if(!active)return;
+ // Split only at visible hardware boundaries; arrows stay visible above and below each component.
+ [[488,512],[540,569],[614,632],[666,686]].forEach(([a,b],i)=>flowArrow(c,[x,a],[x,b],col,i*.22));
+}
+function crossfeedFlowMarkers(c,left,right,y,source){
+ if(source===1){flowArrow(c,[left+10,y],[((left+right)/2)-17,y],C.green,.15);flowArrow(c,[((left+right)/2)+17,y],[right-10,y],C.green,.6)}
+ if(source===2){flowArrow(c,[right-10,y],[((left+right)/2)+17,y],C.green,.15);flowArrow(c,[((left+right)/2)-17,y],[left+10,y],C.green,.6)}
+}
 function pump(c,x,y,active,failed=false){let color=failed?C.gold:active?C.blue:C.line;c.beginPath();c.arc(x,y,13,0,Math.PI*2);c.fillStyle=C.bg;c.fill();c.strokeStyle=color;c.lineWidth=2.5;c.stroke();c.beginPath();c.moveTo(x-4,y-6);c.lineTo(x+7,y);c.lineTo(x-4,y+6);c.closePath();c.fillStyle=color;c.fill()}
 function valve(c,x,y,open,vertical=false){c.save();c.translate(x,y);if(vertical)c.rotate(Math.PI/2);c.beginPath();c.arc(0,0,12,0,Math.PI*2);c.fillStyle=C.bg;c.fill();c.strokeStyle=open?C.green:C.gold;c.lineWidth=2.4;c.stroke();c.beginPath();if(open){c.moveTo(-9,0);c.lineTo(9,0)}else{c.moveTo(0,-9);c.lineTo(0,9)}c.stroke();c.restore()}
 function tank(c,x,y,w,h,title,stage){rect(c,x,y,w,h,C.cell,'#42667c');c.save();c.beginPath();c.roundRect(x+3,y+3,w-6,h-6,7);c.clip();c.fillStyle='#20586c';c.fillRect(x+3,y+h*.58,w-6,h*.42);c.restore();label(c,title,x+w/2,y+15,13);label(c,stage,x+w/2,y+h-15,11,C.blue)}
@@ -118,6 +139,9 @@ path(c,[[309,265],[511,265]],C.blue,iopen(),'static');valve(c,410,265,iopen());l
 const xx=xopen();path(c,boost(1)&&!boost(0)?[[605,488],[215,488]]:[[215,488],[605,488]],C.green,xx&&(boost(0)||boost(1)),boost(0)===boost(1)?'static':'feed');valve(c,410,488,xx);label(c,'CROSSFEED · '+xState(),410,467,12,xpending()?C.gold:xx?C.green:C.muted);
 rect(c,277,346,266,92,'#132b3b','#42667c');label(c,'VERTICAL / AFT CELL ZONES',410,359,12,C.text);let zones=['1 · Upper','3 · Middle','5 · Lower'];zones.forEach((z,i)=>{rect(c,289+i*82,372,78,49,'#1b5061','#47798b',5);label(c,z,328+i*82,397,11,C.blue)});
 path(c,[[277,387],[254,387],[254,303]],C.blue,false);path(c,[[543,387],[566,387],[566,303]],C.blue,false);label(c,'Standpipes / interconnects',410,429,10,C.muted);
+// Overlay markers after components are painted, including the recipient engine with the stopped boost pump.
+for(let i=0;i<2;i++)engineFlowMarkers(c,sides[i],feed(i),suctionFeed(i)?C.suction:C.green);
+if(xx&&boost(0)!==boost(1))crossfeedFlowMarkers(c,215,605,488,boost(0)?1:2);
 }
 const stages=[['Upper vertical zone','Burn zone 1'],['Middle underfloor cell','Burn zone 2'],['Middle vertical zone','Burn zone 3'],['Forward underfloor cell','Burn zone 4'],['Lower vertical zone','Burn zone 5'],['Engine feed cell','Burn zone 6']];
 function drawBurn(){if(currentTab!=='sequence')return;let c=initCanvas('burn',820,440);
@@ -241,11 +265,14 @@ path(c,[[x,84],[x,165]],col,d.boost[i]||suction);pump(c,x,121,d.boost[i],!d.boos
 path(c,[[x,165],[x,270]],col,active);drivenPump(c,x,230,active,col);label(c,'ENGINE-DRIVEN PUMP',x+(i?20:-20),230,11,active?col:C.muted,i?'left':'right');
 rect(c,x-90,270,180,44,suction?'#302749':'#133241',active?col:C.line);label(c,'ENGINE '+(i+1),x,284,14,C.text);label(c,suction?'SUCTION FEED (SIM)':active?'BOOSTED FEED':'SUPPLY NOT MODELED',x,301,11,active?col:C.muted)}
 let xp=d.boost[1]&&!d.boost[0]?[[590,165],[170,165]]:[[170,165],[590,165]];
-path(c,xp,C.green,crossOn);valve(c,380,165,crossOn);label(c,'CROSSFEED',380,145,12,C.muted);label(c,crossOn?'OPEN':d.x==='OPEN'?'TRANSIT':'CLOSED',380,186,11,crossOn?C.green:C.gold)}
+path(c,xp,C.green,crossOn);valve(c,380,165,crossOn);label(c,'CROSSFEED',380,145,12,C.muted);label(c,crossOn?'OPEN':d.x==='OPEN'?'TRANSIT':'CLOSED',380,186,11,crossOn?C.green:C.gold);
+for(let i=0;i<2;i++){let x=i?xR:xL,localSuction=!d.boost[i]&&d.boost[1-i]&&!crossOn,active=d.boost[i]||(crossOn&&d.boost[1-i])||localSuction,col=localSuction?C.suction:C.green;if(active){flowArrow(c,[x,167],[x,213],col,.09);flowArrow(c,[x,247],[x,269],col,.59)}}
+if(crossOn&&d.boost[0]!==d.boost[1])crossfeedFlowMarkers(c,xL,xR,165,d.boost[0]?1:2);
+}
 function ckTrace(d){let c=initCanvas('checkTrace',760,170);const left=100,top=22,w=630,h=105;label(c,'RELATIVE PRESSURE RESPONSE',100,7,11,C.muted,'left');path(c,[[left,top],[left,top+h],[left+w,top+h]],C.line,false);label(c,'NORMAL',left-10,top,11,C.muted,'right');label(c,'ZERO',left-10,top+h,11,C.muted,'right');label(c,'TIME →',left+w,150,11,C.muted,'right');const st=ckCurrent(),t=Math.min(3,d.t);for(let i=0;i<2;i++){c.save();c.strokeStyle=i?C.blue:C.green;c.lineWidth=3;c.setLineDash(i?[5,4]:[]);c.beginPath();for(let k=0;k<=60;k++){const z=t*k/60;let p=1;if(st.effect==='dip'+i)p=z<.6?1-.7*z/.6:z<2?.3+.7*(z-.6)/1.4:1;if(st.effect==='zero'+i)p=Math.max(0,1-z/1.3);const xx=left+w*z/3,yy=top+h*(1-p);if(!k)c.moveTo(xx,yy);else c.lineTo(xx,yy)}c.stroke();c.restore()}label(c,'ENG 1',260,151,11,C.green);label(c,'ENG 2 (dashed)',390,151,11,C.blue)}
 document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>ckSelect(b.dataset.check));$('checkPrev').onclick=()=>ckSelect(ckMode,ckIndex-1);$('checkNext').onclick=()=>ckSelect(ckMode,ckIndex+1);$('checkReplay').onclick=()=>{ckStart=performance.now();ckPaint(ckStart)};$('checkReset').onclick=()=>ckSelect(ckMode,0);
 ckSelect('fuel');
 
-function tick(t){let delta=Math.min(60,t-last);last=t;if(advanceAuto(t))render();if(currentTab==='system')updateMainAnalog(delta);if(moving&&currentTab==='system'){phase=(phase+delta*.045)%22;drawSystem()}if(playing&&currentTab==='sequence'){progress=Math.min(600,progress+delta*.018*Number($('speed').value));if(progress>=600)playing=false;seqRender()}if(currentTab==='checks'&&t-ckLast>15){ckLast=t;ckPaint(t)}requestAnimationFrame(tick)}
+function tick(t){let delta=Math.min(60,t-last);last=t;if(advanceAuto(t))render();if(currentTab==='system')updateMainAnalog(delta);if(moving&&(currentTab==='system'||currentTab==='checks')){phase=(phase+delta*.045)%22;if(currentTab==='system')drawSystem()}if(playing&&currentTab==='sequence'){progress=Math.min(600,progress+delta*.018*Number($('speed').value));if(progress>=600)playing=false;seqRender()}if(currentTab==='checks'&&t-ckLast>15){ckLast=t;ckPaint(t)}requestAnimationFrame(tick)}
 render();seqRender();updateMainAnalog(16);requestAnimationFrame(tick);
 </script></body></html>
