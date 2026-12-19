@@ -77,6 +77,118 @@
 .cp-toggle[data-cp-key="starter"] [data-cpv="NORM"],.cp-toggle[data-cp-key="idleRelease"] [data-cpv="NORM"]{grid-column:1/-1;grid-row:3}
 .cp-toggle[data-cp-key="starter"] .cp-mid,.cp-toggle[data-cp-key="idleRelease"] .cp-mid{grid-column:1/-1;grid-row:4}
 
+
+/* Portrait cockpit: control console and instruments remain side by side. */
+.cp-mode-tabs,.cp-mobile-flags,.cp-expand{display:none}
+.cp-controlpane,.cp-instrumentpane{min-width:0}
+@media(max-width:840px){
+ #cockpit .cp-layout{grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);gap:7px;align-items:start}
+ #cockpit .cp-top{gap:5px;margin-bottom:8px}
+ #cockpit .cp-top .sub{flex-basis:100%;min-width:0;font-size:11px}
+ #cockpit .cp-top .btn{padding:7px 8px;font-size:11px;min-height:36px;flex:1;white-space:nowrap}
+ #cockpit .cp-expand{display:inline-flex;justify-content:center;align-items:center}
+ #cockpit .cp-controlpane{position:relative}
+ #cockpit .cp-mode-tabs{position:sticky;top:4px;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;margin:0 0 6px;background:#101e2d;border:1px solid #3e576a;border-radius:8px;box-shadow:0 3px 10px #0007}
+ #cockpit .cp-mode-tabs button{border:1px solid transparent;border-radius:5px;background:#182a38;color:#b5ccd9;font-weight:800;min-height:37px;padding:4px 2px;font-size:10px;touch-action:manipulation}
+ #cockpit .cp-mode-tabs button[aria-pressed="true"]{background:#174c41;color:#c8ffef;border-color:#55bc9d}
+ #cockpit[data-console="fuel"] .cp-collective{display:none}
+ #cockpit[data-console="collective"] .cp-fuelconsole{display:none}
+ #cockpit .cp-instrumentpane{position:sticky;top:4px;max-height:calc(100dvh - 8px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#436175 transparent;border-radius:8px}
+ #cockpit .cp-panel{border-width:4px;border-radius:9px;padding:9px 5px;outline:none}
+ #cockpit .cp-panel h3{font-size:clamp(10px,2.8vw,15px);letter-spacing:.015em;line-height:1.2;margin:0 0 5px;padding:0 8px}
+ #cockpit .cp-engrave{font-size:clamp(9px,2.4vw,12px);padding:5px 0;gap:2px}
+ #cockpit .cp-gov{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #cockpit .cp-gov [data-cp-key="gov0"]{grid-area:1/1}
+ #cockpit .cp-gov [data-cp-key="gov1"]{grid-area:1/2}
+ #cockpit .cp-gov [data-cp-key="sep0"]{grid-area:2/1}
+ #cockpit .cp-gov [data-cp-key="sep1"]{grid-area:2/2}
+ #cockpit .cp-fuelgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:7px 0 3px}
+ #cockpit .cp-fuelgrid:before{display:none}
+ #cockpit .cp-fuelgrid [data-cp-key="fuel0"]{grid-area:1/1}
+ #cockpit .cp-fuelgrid [data-cp-key="fuel1"]{grid-area:1/2}
+ #cockpit .cp-fuelgrid [data-cp-key="boost0"]{grid-area:2/1}
+ #cockpit .cp-fuelgrid [data-cp-key="boost1"]{grid-area:2/2}
+ #cockpit .cp-fuelgrid [data-cp-key="transfer0"]{grid-area:3/1}
+ #cockpit .cp-fuelgrid [data-cp-key="transfer1"]{grid-area:3/2}
+ #cockpit .cp-fuelgrid [data-cp-key="xcmd"]{grid-area:4/1}
+ #cockpit .cp-fuelgrid [data-cp-key="icmd"]{grid-area:4/2}
+ #cockpit .cp-fuelgrid [data-cp-key="bus"]{grid-area:5/1/6/3}
+ #cockpit #cpTank0{grid-area:6/1}
+ #cockpit #cpTank1{grid-area:6/2}
+ #cockpit #cpValveSummary{grid-area:7/1/8/3}
+ #cockpit .cp-toggle{gap:0;min-width:0;padding:3px 1px;background:#161c2266;border:1px solid #71777a55;border-radius:6px}
+ #cockpit .cp-title{font-size:clamp(9px,2.4vw,12px);min-height:22px;padding:2px;overflow-wrap:anywhere}
+ #cockpit .cp-pos{font-size:clamp(9px,2.3vw,12px);min-height:30px;padding:3px 1px;line-height:1.12}
+ #cockpit .cp-mid{font-size:9px;min-height:14px;overflow-wrap:anywhere}
+ #cockpit .cp-lever{width:54px;height:54px;min-height:44px}
+ #cockpit .cp-lever[data-pose=up]{--cy:-12px}
+ #cockpit .cp-lever[data-pose=down]{--cy:11px}
+ #cockpit .cp-tank{font-size:10px;padding:4px 1px}
+ #cockpit .cp-collective{margin-top:0}
+ #cockpit .cp-collective .cp-gov{grid-template-columns:1fr!important;gap:5px}
+ #cockpit .cp-toggle[data-cp-key=starter],#cockpit .cp-toggle[data-cp-key=idleRelease]{grid-template-columns:1fr 54px 1fr;gap:2px}
+ #cockpit .cp-grips{gap:4px;padding-top:5px}
+ #cockpit .cp-griplabel{font-size:10px;line-height:1.2;padding:3px 0}
+ #cockpit .cp-grip{height:49px}
+ #cockpit .cp-detents{grid-template-columns:1fr;gap:2px}
+ #cockpit .cp-detents .cp-pos{min-height:33px}
+ #cockpit .cp-thrstate{font-size:10px;line-height:1.2;min-height:22px;overflow-wrap:anywhere}
+ #cockpit .cp-status{font-size:10px;line-height:1.3;padding:6px;min-height:28px}
+ #cockpit .cp-instrumentpane>.panel{border-radius:8px;min-width:0}
+ #cockpit .cp-instrumentpane .panel-head{padding:5px 4px;gap:3px;flex-wrap:wrap;align-items:center}
+ #cockpit .cp-instrumentpane .panel-head h2{font-size:clamp(10px,2.6vw,14px);line-height:1.12;margin:0}
+ #cockpit .cp-instrumentpane .badge{padding:2px 4px;font-size:9px;letter-spacing:0}
+ #cockpit .cp-instr{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:4px 3px}
+ #cockpit .cp-instr .instrument{padding:3px 1px;border-radius:5px}
+ #cockpit .cp-instr h3{font-size:clamp(8px,2.05vw,11px);line-height:1.1;margin:2px 0 3px;white-space:normal;min-height:18px;display:flex;align-items:center;justify-content:center}
+ #cockpit .cp-instr canvas{width:100%;max-width:130px}
+ #cockpit .cp-reading{font-size:clamp(9px,2.5vw,13px);line-height:1.15;white-space:nowrap}
+ #cockpit .cp-triple{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2px;align-items:center}
+ #cockpit .cp-triple canvas{max-width:130px}
+ #cockpit .cp-mini{font-size:clamp(9px,2.15vw,11px);line-height:1.35;overflow-wrap:anywhere}
+ #cockpit .cp-mobile-flags{display:block;margin:3px;padding:4px;border-radius:5px;background:#182633;font-size:9px;color:#c7d8e4;line-height:1.2}
+ #cockpit .cp-mobile-flags.hot{background:#54351c;color:#ffdf97}
+ #cockpit .cp-mobile-flags .cp-flagsummary{display:block;font-weight:800;white-space:normal}
+ #cockpit .cp-mobile-flags .cp-flaglist{display:block;margin-top:2px;max-height:36px;overflow-y:auto;overflow-wrap:anywhere}
+ #cockpit .cp-cautions{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:4px}
+ #cockpit .cp-light{min-height:26px;font-size:8px;line-height:1.05;padding:2px;overflow-wrap:anywhere}
+ #cockpit #cpMaster{font-size:9px;min-height:29px;padding:3px 4px;width:100%}
+ #cockpit .cp-instrumentpane .legend{padding:4px;gap:4px;font-size:9px}
+ #cockpit .cp-readout{font-size:9px;line-height:1.25;overflow-wrap:anywhere;padding:4px}
+ #cockpit .cp-instrumentpane>.panel:not(:first-child){margin-top:6px!important}
+ #cockpit.cp-expanded{position:fixed;inset:0;z-index:1000;background:#0a1320;padding:max(6px,env(safe-area-inset-top)) 6px max(8px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+ body.cp-lock{overflow:hidden}
+}
+@media(max-width:400px){
+ #cockpit .cp-layout{gap:5px;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+ #cockpit .cp-instr{gap:2px;padding:3px 2px}
+ #cockpit .cp-panel{padding:8px 3px}
+ #cockpit .cp-screw{display:none}
+ #cockpit .cp-title{font-size:9px}
+ #cockpit .cp-toggle[data-cp-key=starter],#cockpit .cp-toggle[data-cp-key=idleRelease]{grid-template-columns:1fr 54px 1fr}
+}
+@media(min-width:601px) and (max-width:840px){
+ #cockpit .cp-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ #cockpit .cp-instr .instrument{padding:5px}
+ #cockpit .cp-instr h3{min-height:14px}
+ #cockpit .cp-fuelgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+@media(max-width:840px){
+ #cockpit .cp-controlpane{display:flex;flex-direction:column}
+ #cockpit .cp-controlpane>.cp-mode-tabs{order:0}
+ #cockpit .cp-controlpane>.cp-status{order:1;position:sticky;top:49px;z-index:4;margin:0 0 6px;border:1px solid #36556a;max-height:65px;overflow:auto;box-shadow:0 3px 8px #0005}
+ #cockpit .cp-controlpane>.cp-panel{order:2}
+ #cockpit .cp-controlpane>.check-note{order:3;font-size:10px;line-height:1.4}
+ #cockpit .cp-fuelconsole .cp-toggle:not([data-cp-key=bus]):not([data-cp-key=icmd]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;align-items:center;align-content:start;gap:1px}
+ #cockpit .cp-fuelconsole .cp-toggle:not([data-cp-key=bus]):not([data-cp-key=icmd]) .cp-title{grid-row:1;grid-column:1/-1}
+ #cockpit .cp-fuelconsole .cp-toggle:not([data-cp-key=bus]):not([data-cp-key=icmd]) .cp-lever{grid-row:2;grid-column:1/-1}
+ #cockpit .cp-fuelconsole .cp-toggle:not([data-cp-key=bus]):not([data-cp-key=icmd]) .cp-pos:first-of-type{grid-row:3;grid-column:1}
+ #cockpit .cp-fuelconsole .cp-toggle:not([data-cp-key=bus]):not([data-cp-key=icmd]) .cp-pos:last-of-type{grid-row:3;grid-column:2}
+ #cockpit .cp-fuelconsole .cp-toggle:not([data-cp-key=bus]):not([data-cp-key=icmd]) .cp-mid{grid-row:4;grid-column:1/-1}
+}
+
 </style>
 </head>
 <body><main class="shell">
@@ -141,9 +253,9 @@
 <div class="panel"><div class="panel-head"><div><h2>Guided demonstration</h2><div class="sub" id="checkStepCount">Step 1</div></div><button class="btn" id="checkReset">Reset</button></div><div class="check-body"><div class="check-action"><div id="ckSection" class="eyebrow"></div><h2 id="checkActionTitle"></h2><p id="checkActionDesc"></p><p class="observe" id="checkObserve"></p></div><div class="step-controls"><button class="btn" id="checkPrev">← Back</button><button class="btn" id="checkReplay">Replay</button><button class="btn primary" id="checkNext">Next →</button></div><div class="stepslist" id="checkSteps"></div><p class="check-note" id="checkSafety"></p></div></div></div>
 <div class="notice"><strong>For familiarization only.</strong> These guided illustrations demonstrate the expected indications in the supplied revision. Synthetic N1 examples and animation timing are not aircraft predictions. The simulator is not a checklist, does not validate maintenance or powerplant operation, and does not establish current aircraft applicability. Refer to the approved aircraft-specific RFM/FMS and maintenance requirements. <a href="https://downloads.regulations.gov/FAA-2020-0921-0002/attachment_4.pdf" target="_blank" rel="noopener" style="color:var(--blue)">Reference copy, Rev. 37</a>.</div></section>
 
-<section id="cockpit" hidden>
-<div class="cp-top"><div class="sub" id="cpSession">Interactive cockpit · shared simulation</div><button class="btn primary" onclick="cpPrepare()">Prepare cold start</button><button class="btn" onclick="lcLoad();cpPaint()">Load running demo</button></div>
-<div class="cp-layout"><div><div class="cp-panel"><i class="cp-screw a"></i><i class="cp-screw b"></i><i class="cp-screw c"></i><i class="cp-screw d"></i><h3>ENGINE / FUEL CONTROL</h3><div class="cp-engrave"><span>ENGINE NO. 1</span><span>ENGINE NO. 2</span></div>
+<section id="cockpit" data-console="fuel" hidden>
+<div class="cp-top"><div class="sub" id="cpSession">Interactive cockpit · shared simulation</div><button class="btn primary" onclick="cpPrepare()">Prepare cold start</button><button class="btn" onclick="lcLoad();cpPaint()">Load running demo</button><button type="button" class="btn cp-expand" id="cpExpand" onclick="cpExpandToggle()" aria-pressed="false">Expand</button></div>
+<div class="cp-layout"><div class="cp-controlpane"><div class="cp-mode-tabs" aria-label="Cockpit control selection"><button type="button" id="cpModeFuel" aria-pressed="true" onclick="cpSetConsole('fuel')">FUEL PANEL</button><button type="button" id="cpModeCollective" aria-pressed="false" onclick="cpSetConsole('collective')">COLLECTIVE</button></div><div class="cp-panel cp-fuelconsole"><i class="cp-screw a"></i><i class="cp-screw b"></i><i class="cp-screw c"></i><i class="cp-screw d"></i><h3>ENGINE / FUEL CONTROL</h3><div class="cp-engrave"><span>ENGINE NO. 1</span><span>ENGINE NO. 2</span></div>
 <div class="cp-gov"><div class="cp-toggle" data-cp-key="gov0"><div class="cp-title">GOV</div><button type="button" class="cp-pos" data-cp="gov0" data-cpv="AUTO">AUTO</button><button type="button" class="cp-lever guard" id="cpLever-gov0" data-cplever="gov0" data-pose="center" aria-label="GOV switch"></button><button type="button" class="cp-pos" data-cp="gov0" data-cpv="MANUAL">MANUAL</button><div class="cp-mid" id="cpLabel-gov0"></div></div><div class="cp-toggle" data-cp-key="sep0"><div class="cp-title">PART SEP</div><button type="button" class="cp-pos" data-cp="sep0" data-cpv="NORM">NORM</button><button type="button" class="cp-lever" id="cpLever-sep0" data-cplever="sep0" data-pose="center" aria-label="PART SEP switch"></button><button type="button" class="cp-pos" data-cp="sep0" data-cpv="OVRD ON">OVRD ON</button><div class="cp-mid" id="cpLabel-sep0"></div></div><div class="cp-toggle" data-cp-key="sep1"><div class="cp-title">PART SEP</div><button type="button" class="cp-pos" data-cp="sep1" data-cpv="NORM">NORM</button><button type="button" class="cp-lever" id="cpLever-sep1" data-cplever="sep1" data-pose="center" aria-label="PART SEP switch"></button><button type="button" class="cp-pos" data-cp="sep1" data-cpv="OVRD ON">OVRD ON</button><div class="cp-mid" id="cpLabel-sep1"></div></div><div class="cp-toggle" data-cp-key="gov1"><div class="cp-title">GOV</div><button type="button" class="cp-pos" data-cp="gov1" data-cpv="AUTO">AUTO</button><button type="button" class="cp-lever guard" id="cpLever-gov1" data-cplever="gov1" data-pose="center" aria-label="GOV switch"></button><button type="button" class="cp-pos" data-cp="gov1" data-cpv="MANUAL">MANUAL</button><div class="cp-mid" id="cpLabel-gov1"></div></div></div>
 <div class="cp-fuelgrid"><div class="cp-toggle" data-cp-key="fuel0"><div class="cp-title">ENGINE 1 FUEL</div><button type="button" class="cp-pos" data-cp="fuel0" data-cpv="ON">ON</button><button type="button" class="cp-lever" id="cpLever-fuel0" data-cplever="fuel0" data-pose="center" aria-label="ENGINE 1 FUEL switch"></button><button type="button" class="cp-pos" data-cp="fuel0" data-cpv="OFF">OFF</button><div class="cp-mid" id="cpLabel-fuel0"></div></div><div class="cp-toggle" data-cp-key="bus"><div class="cp-title">XFEED / INTCON TEST</div><button type="button" class="cp-pos" data-cp="bus" data-cpv="TEST BUS 1">TEST BUS 1</button><button type="button" class="cp-lever" id="cpLever-bus" data-cplever="bus" data-pose="center" aria-label="XFEED / INTCON TEST switch"></button><button type="button" class="cp-pos" data-cp="bus" data-cpv="NORM">NORM</button><button type="button" class="cp-pos" data-cp="bus" data-cpv="TEST BUS 2">TEST BUS 2</button><div class="cp-mid" id="cpLabel-bus"></div></div><div class="cp-toggle" data-cp-key="fuel1"><div class="cp-title">ENGINE 2 FUEL</div><button type="button" class="cp-pos" data-cp="fuel1" data-cpv="ON">ON</button><button type="button" class="cp-lever" id="cpLever-fuel1" data-cplever="fuel1" data-pose="center" aria-label="ENGINE 2 FUEL switch"></button><button type="button" class="cp-pos" data-cp="fuel1" data-cpv="OFF">OFF</button><div class="cp-mid" id="cpLabel-fuel1"></div></div>
 <div class="cp-toggle" data-cp-key="boost0"><div class="cp-title">BOOST PUMP 1</div><button type="button" class="cp-pos" data-cp="boost0" data-cpv="ON">ON</button><button type="button" class="cp-lever" id="cpLever-boost0" data-cplever="boost0" data-pose="center" aria-label="BOOST PUMP 1 switch"></button><button type="button" class="cp-pos" data-cp="boost0" data-cpv="OFF">OFF</button><div class="cp-mid" id="cpLabel-boost0"></div></div><div class="cp-toggle" data-cp-key="xcmd"><div class="cp-title">FUEL XFEED</div><button type="button" class="cp-pos" data-cp="xcmd" data-cpv="NORM">NORM</button><button type="button" class="cp-lever" id="cpLever-xcmd" data-cplever="xcmd" data-pose="center" aria-label="FUEL XFEED switch"></button><button type="button" class="cp-pos" data-cp="xcmd" data-cpv="OVRD CLOSE">OVRD CLOSE</button><div class="cp-mid" id="cpLabel-xcmd"></div></div><div class="cp-toggle" data-cp-key="boost1"><div class="cp-title">BOOST PUMP 2</div><button type="button" class="cp-pos" data-cp="boost1" data-cpv="ON">ON</button><button type="button" class="cp-lever" id="cpLever-boost1" data-cplever="boost1" data-pose="center" aria-label="BOOST PUMP 2 switch"></button><button type="button" class="cp-pos" data-cp="boost1" data-cpv="OFF">OFF</button><div class="cp-mid" id="cpLabel-boost1"></div></div>
@@ -151,7 +263,7 @@
 <div class="cp-tank" id="cpTank0">TANK 1</div><div class="cp-tank" id="cpValveSummary">VALVES</div><div class="cp-tank" id="cpTank1">TANK 2</div></div></div>
 <div class="cp-panel cp-collective"><i class="cp-screw a"></i><i class="cp-screw b"></i><i class="cp-screw c"></i><i class="cp-screw d"></i><h3>PILOT’S COLLECTIVE HEAD · ENGINE CONTROLS</h3><div class="cp-gov" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="cp-toggle" data-cp-key="idleRelease"><div class="cp-title">IDLE STOP</div><button type="button" class="cp-pos" data-cp="idleRelease" data-cpv="ENG 1">ENG 1</button><button type="button" class="cp-lever" id="cpLever-idleRelease" data-cplever="idleRelease" data-pose="center" aria-label="IDLE STOP switch"></button><button type="button" class="cp-pos" data-cp="idleRelease" data-cpv="NORM">CENTER</button><button type="button" class="cp-pos" data-cp="idleRelease" data-cpv="ENG 2">ENG 2</button><div class="cp-mid" id="cpLabel-idleRelease"></div></div><div class="cp-toggle" data-cp-key="starter"><div class="cp-title">START</div><button type="button" class="cp-pos" data-cp="starter" data-cpv="ENG 1">ENG 1</button><button type="button" class="cp-lever" id="cpLever-starter" data-cplever="starter" data-pose="center" aria-label="START switch"></button><button type="button" class="cp-pos" data-cp="starter" data-cpv="NORM">CENTER</button><button type="button" class="cp-pos" data-cp="starter" data-cpv="ENG 2">ENG 2</button><div class="cp-mid" id="cpLabel-starter"></div></div><div class="cp-toggle" data-cp-key="rpm"><div class="cp-title">RPM INC / DECR</div><button type="button" class="cp-pos" data-cp="rpm" data-cpv="INC">INC</button><button type="button" class="cp-lever" id="cpLever-rpm" data-cplever="rpm" data-pose="center" aria-label="RPM INC / DECR switch"></button><button type="button" class="cp-pos" data-cp="rpm" data-cpv="NORM">CENTER</button><button type="button" class="cp-pos" data-cp="rpm" data-cpv="DECR">DECR</button><div class="cp-mid" id="cpLabel-rpm"></div></div></div><div class="cp-grips"><div><span class="cp-griplabel">ENGINE 1 THROTTLE</span><button class="cp-grip" data-cplever="thr0" id="cpLever-thr0" aria-label="Cycle engine 1 throttle position"></button><div class="cp-thrstate" id="cpLabel-thr0">CLOSED</div><div class="cp-detents"><button class="cp-pos" data-cp="thr0" data-cpv="CLOSED">CUTOFF</button><button class="cp-pos" data-cp="thr0" data-cpv="IDLE">IDLE</button><button class="cp-pos" data-cp="thr0" data-cpv="RUNUP">RUN-UP</button><button class="cp-pos" data-cp="thr0" data-cpv="FULL OPEN">FULL OPEN</button></div><button class="cp-pos cp-action" data-cp="manual0" data-cpv="DOWN">MANUAL −</button><button class="cp-pos cp-action" data-cp="manual0" data-cpv="UP">MANUAL +</button></div><div><span class="cp-griplabel">ENGINE 2 THROTTLE</span><button class="cp-grip" data-cplever="thr1" id="cpLever-thr1" aria-label="Cycle engine 2 throttle position"></button><div class="cp-thrstate" id="cpLabel-thr1">CLOSED</div><div class="cp-detents"><button class="cp-pos" data-cp="thr1" data-cpv="CLOSED">CUTOFF</button><button class="cp-pos" data-cp="thr1" data-cpv="IDLE">IDLE</button><button class="cp-pos" data-cp="thr1" data-cpv="RUNUP">RUN-UP</button><button class="cp-pos" data-cp="thr1" data-cpv="FULL OPEN">FULL OPEN</button></div><button class="cp-pos cp-action" data-cp="manual1" data-cpv="DOWN">MANUAL −</button><button class="cp-pos cp-action" data-cp="manual1" data-cpv="UP">MANUAL +</button></div></div><div class="cp-row"><button class="cp-pos cp-action" data-cp="both" data-cpv="IDLE">BOTH IDLE</button><button class="cp-pos cp-action" data-cp="both" data-cpv="FULL OPEN">BOTH FULL OPEN</button></div></div>
 <div class="cp-status" id="cpMessage" role="status">Prepare cold start or load a running demo to enable controls.</div><p class="check-note">Original cockpit-inspired control layout. Engine/fuel functions only; lights, hoist, trim and floats are not modeled here. Training model, not a flight procedure.</p></div>
-<div><div class="panel"><div class="panel-head"><h2>Live instruments</h2><span class="badge" id="cpNrBadge">NR —</span></div><div class="cp-instr"><div class="instrument"><h3>ENG 1 · N1</h3><canvas id="cpN0" role="img" aria-label="Engine 1 N1"></canvas><strong class="cp-reading" id="cpNRead0">—</strong></div><div class="instrument"><h3>ENG 2 · N1</h3><canvas id="cpN1" role="img" aria-label="Engine 2 N1"></canvas><strong class="cp-reading" id="cpNRead1">—</strong></div><div class="instrument"><h3>ENG 1 · ITT</h3><canvas id="cpI0" role="img" aria-label="Engine 1 ITT"></canvas><strong class="cp-reading" id="cpIRead0">—</strong></div><div class="instrument"><h3>ENG 2 · ITT</h3><canvas id="cpI1" role="img" aria-label="Engine 2 ITT"></canvas><strong class="cp-reading" id="cpIRead1">—</strong></div><div class="instrument"><h3>ENG 1 · FUEL PSI</h3><canvas id="cpP0" role="img" aria-label="Engine 1 FUEL PSI"></canvas><strong class="cp-reading" id="cpPRead0">—</strong></div><div class="instrument"><h3>ENG 2 · FUEL PSI</h3><canvas id="cpP1" role="img" aria-label="Engine 2 FUEL PSI"></canvas><strong class="cp-reading" id="cpPRead1">—</strong></div><div class="instrument"><h3>ENG 1 · OIL PSI</h3><canvas id="cpO0" role="img" aria-label="Engine 1 OIL PSI"></canvas><strong class="cp-reading" id="cpORead0">—</strong></div><div class="instrument"><h3>ENG 2 · OIL PSI</h3><canvas id="cpO1" role="img" aria-label="Engine 2 OIL PSI"></canvas><strong class="cp-reading" id="cpORead1">—</strong></div><div class="cp-triple"><canvas id="cpTriple" role="img" aria-label="Triple tachometer"></canvas><div class="cp-mini" id="cpTachRead">N2 / NR</div></div></div></div>
+<div class="cp-instrumentpane"><div class="panel"><div class="panel-head"><h2>Live instruments</h2><span class="badge" id="cpNrBadge">NR —</span></div><div class="cp-mobile-flags" id="cpMobileFlags"><span class="cp-flagsummary" id="cpMobileFlagCount">CAUTION · —</span><span class="cp-flaglist" id="cpMobileFlagList"></span></div><div class="cp-instr"><div class="instrument"><h3>ENG 1 · N1</h3><canvas id="cpN0" role="img" aria-label="Engine 1 N1"></canvas><strong class="cp-reading" id="cpNRead0">—</strong></div><div class="instrument"><h3>ENG 2 · N1</h3><canvas id="cpN1" role="img" aria-label="Engine 2 N1"></canvas><strong class="cp-reading" id="cpNRead1">—</strong></div><div class="instrument"><h3>ENG 1 · ITT</h3><canvas id="cpI0" role="img" aria-label="Engine 1 ITT"></canvas><strong class="cp-reading" id="cpIRead0">—</strong></div><div class="instrument"><h3>ENG 2 · ITT</h3><canvas id="cpI1" role="img" aria-label="Engine 2 ITT"></canvas><strong class="cp-reading" id="cpIRead1">—</strong></div><div class="instrument"><h3>ENG 1 · FUEL PSI</h3><canvas id="cpP0" role="img" aria-label="Engine 1 FUEL PSI"></canvas><strong class="cp-reading" id="cpPRead0">—</strong></div><div class="instrument"><h3>ENG 2 · FUEL PSI</h3><canvas id="cpP1" role="img" aria-label="Engine 2 FUEL PSI"></canvas><strong class="cp-reading" id="cpPRead1">—</strong></div><div class="instrument"><h3>ENG 1 · OIL PSI</h3><canvas id="cpO0" role="img" aria-label="Engine 1 OIL PSI"></canvas><strong class="cp-reading" id="cpORead0">—</strong></div><div class="instrument"><h3>ENG 2 · OIL PSI</h3><canvas id="cpO1" role="img" aria-label="Engine 2 OIL PSI"></canvas><strong class="cp-reading" id="cpORead1">—</strong></div><div class="cp-triple"><canvas id="cpTriple" role="img" aria-label="Triple tachometer"></canvas><div class="cp-mini" id="cpTachRead">N2 / NR</div></div></div></div>
 <div class="panel" style="margin-top:12px"><div class="panel-head"><h2>Caution / warning panel</h2><button class="btn" id="cpMaster" onclick="op.check.master=false;cpPaint()">MASTER CAUTION</button></div><div class="cp-cautions" id="cpCautions"></div></div>
 <div class="panel" style="margin-top:12px"><div class="panel-head"><h2>Live fuel flow</h2></div><canvas class="cp-liveflow" id="cpFlow"></canvas><div class="legend"><span><i class="green"></i>Boosted feed</span><span><i style="background:#c4a6ff"></i>Engine-driven suction feed</span></div><div class="cp-readout" id="cpFlowRead"></div></div></div></div></section>
 <section id="operation" hidden>
@@ -171,7 +283,7 @@
 </section>
 <section id="reference" hidden><div class="detailgrid" id="componentCards"></div><div class="notice"><strong>Reference basis:</strong> Supplied Bell control-panel photo and BHT-412-FMS-29.2/29.3 manufacturer's data illustrations, Figure 4 sheets 1–2 and supplied burn-sequence figure. Configuration, actual valve scheduling, electrical test circuitry, fuel capacities, cautions and procedures require verification against the current aircraft-specific approved RFM/FMS and training material.</div></section>
 <div class="notice"><strong>Training use only.</strong> This independent schematic model is not an approved aircraft system simulation. Automatic crossfeed response is illustrated; interconnect NORM position and faults are manually demonstrated. Electrical logic, actual pressure response, quantity, capacity, burn time and emergency procedures are not validated. Do not use for flight, dispatch, maintenance or emergency decisions.</div>
-<footer class="footer"><span>Bell 412EP Fuel System · V2.4</span><span>Standalone offline HTML · Developed for systems familiarization</span></footer>
+<footer class="footer"><span>Bell 412EP Fuel System · V2.5</span><span>Standalone offline HTML · Developed for systems familiarization</span></footer>
 </main>
 <script>
 'use strict';
@@ -279,7 +391,7 @@ $('stages').innerHTML=stages.map(([n,d],i)=>'<button class="stage" data-stage="'
 document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{progress=Number(b.dataset.stage)*100;playing=false;seqRender()});$('play').onclick=()=>{if(progress>=600)progress=0;playing=!playing;seqRender()};$('restartSeq').onclick=()=>{progress=0;playing=false;seqRender()};$('seek').oninput=e=>{progress=Number(e.target.value);playing=false;seqRender()};
 const descriptions=[['Transfer pump','Illustrates the path from a forward underfloor cell toward the engine feed cell, via the associated transfer system.'],['Ejector pump','Shown in the mid-cell transfer path on the supplied reference schematic. Actual motive-flow behavior is not modeled.'],['Boost pump','The illustrated supply path from each engine feed cell toward the engine fuel system.'],['Crossfeed valve','Connects the two illustrated engine feed lines. In NORM, loss of boost pressure requests automatic crossfeed opening. During valve transit, override close or dual boost loss, the model illustrates local engine-driven suction when fuel is available and the shutoff valve is open. The operating boost pump then provides the feed path to both engines; OVRD CLOSE blocks crossfeed. The valve transit time and pressure dip are simulated.'],['Interconnect valve','Connects the two illustrated engine feed cells; the model shows valve state, not actual balancing or quantity redistribution.'],['Engine shutoff valve','Controls the illustrated feed path to the corresponding engine.'],['Fuel heater & filter','Shown downstream of the engine shutoff valve; filter faults generate training flags only.'],['Standpipes & isolation barrier','Identify features associated with the fuel burn sequence. Geometry is simplified.'],['Quantity probes & low fuel sensors','Provide the basis for actual fuel system sensing. This app does not calculate quantity or low fuel thresholds.'],['Test selector','Displays TEST BUS 1, NORM and TEST BUS 2 positions. No electrical test behavior is simulated.']];
 $('componentCards').innerHTML=descriptions.map(([n,d])=>'<article class="detailcard"><h3>'+n+'</h3><p>'+d+'</p></article>').join('');
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{currentTab=b.dataset.tab;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===b));['system','sequence','cockpit','operation','livechecks','emergency','checks','reference'].forEach(id=>$(id).hidden=id!==currentTab);if(currentTab!=='sequence')playing=false;render();seqRender();if(currentTab==='cockpit')cpPaint();if(currentTab==='operation')opPaint();if(currentTab==='livechecks')lcPaint();if(currentTab==='emergency')emPaint()});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(currentTab==='cockpit'&&b.dataset.tab!=='cockpit'&&$('cockpit').classList.contains('cp-expanded'))cpExpandToggle(false);currentTab=b.dataset.tab;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===b));['system','sequence','cockpit','operation','livechecks','emergency','checks','reference'].forEach(id=>$(id).hidden=id!==currentTab);if(currentTab!=='sequence')playing=false;render();seqRender();if(currentTab==='cockpit')cpPaint();if(currentTab==='operation')opPaint();if(currentTab==='livechecks')lcPaint();if(currentTab==='emergency')emPaint()});
 
 const ckBase=()=>({n1:[60,60],n2:[0,0],gov:['AUTO','AUTO'],thr:['IDLE','IDLE'],bus:'NORM',x:'CLOSED',xc:'NORM',ic:'NORM',iv:'NORM',boost:[true,true],press:[1,1],rotor:'—',rotorNote:'Rotor speed is not calculated by the training model.'});
 const ck=(title,desc,obs,state={},effect='')=>({title,desc,obs,state:{...ckBase(),...state},effect});
@@ -889,6 +1001,12 @@ function simSoundTick(t){
 document.addEventListener('visibilitychange',()=>{if(simSound)simSoundVolume()});
 
 
+
+function cpSetConsole(mode){if(!['fuel','collective'].includes(mode))return;const section=$('cockpit');section.dataset.console=mode;$('cpModeFuel').setAttribute('aria-pressed',String(mode==='fuel'));$('cpModeCollective').setAttribute('aria-pressed',String(mode==='collective'));if(section.classList.contains('cp-expanded'))section.scrollTop=0;else if(window.matchMedia('(max-width:840px)').matches){const top=document.querySelector('#cockpit .cp-layout').getBoundingClientRect().top;if(top<4)window.scrollBy(0,top-4)}cpPaint()}
+function cpExpandToggle(force){let section=$('cockpit'),expanded=typeof force==='boolean'?force:!section.classList.contains('cp-expanded');section.classList.toggle('cp-expanded',expanded);document.body.classList.toggle('cp-lock',expanded);$('cpExpand').textContent=expanded?'Close split view':'Expand';$('cpExpand').setAttribute('aria-pressed',String(expanded));if(expanded)section.scrollTop=0;cpPaint()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cockpit').classList.contains('cp-expanded'))cpExpandToggle(false)});
+window.addEventListener('resize',()=>{if(!window.matchMedia('(max-width:840px)').matches&&$('cockpit').classList.contains('cp-expanded'))cpExpandToggle(false)});
+
 let cpLast=0,cpMessage='Prepare cold start or load a running demo to enable controls.',cpRPMUntil=0,cpRPMPose='NORM';
 const cpActive=()=>op.active&&op.profile==='5B';
 function cpSepOff(i){return !!(op.em.pull[i]||!(op.check.sep[i]==='OVRD ON'||op.eng[i].n1>=53))}
@@ -981,7 +1099,7 @@ function cpPaint(){if(currentTab!=='cockpit')return;let active=cpActive(),c=op.c
  drawTripleTach('cpTriple',op.eng.map(e=>e.n2),op.nr);$('cpNrBadge').textContent='NR '+op.nr.toFixed(1)+'%';
  $('cpTachRead').innerHTML='N2 ENG 1 <b>'+op.eng[0].n2.toFixed(1)+'%</b><br>N2 ENG 2 <b>'+op.eng[1].n2.toFixed(1)+'%</b><br>ROTOR <b>'+op.nr.toFixed(1)+'%</b><br>TQ '+op.eng.map(e=>e.torque.toFixed(1)+'%').join(' / ');
  let lights=active?[...emRedFlags().map(([n,b])=>[n,b,true]),...lcFlags(now).filter(([n])=>!/^ENG [12] OUT$/.test(n)),['NO. 1 FUEL FILTER',s.fault.f0],['NO. 2 FUEL FILTER',s.fault.f1]]:[['SIMULATION INACTIVE',false]];
- let html=lights.map(([n,on,red])=>'<div class="cp-light '+(on?'on ':'')+(red?'red':'')+'">'+n+'</div>').join('');if($('cpCautions').innerHTML!==html)$('cpCautions').innerHTML=html;
+ let lit=lights.filter(([,on])=>on);$('cpMobileFlagCount').textContent=active?(lit.length?'CAUTION / WARNING · '+lit.length:'CAUTION · CLEAR'):'CAUTION · —';$('cpMobileFlagList').textContent=lit.map(([n])=>n).join(' · ');$('cpMobileFlags').classList.toggle('hot',lit.length>0);let html=lights.map(([n,on,red])=>'<div class="cp-light '+(on?'on ':'')+(red?'red':'')+'">'+n+'</div>').join('');if($('cpCautions').innerHTML!==html)$('cpCautions').innerHTML=html;
  $('cpMaster').style.background=c.master?'#a36b16':'';$('cpMaster').disabled=!active;
  if(active)drawSystem('cpFlow');$('cpFlow').hidden=!active;$('cpFlowRead').textContent=active?'XFEED '+xState()+' · INTCON '+(iopen()?'OPEN':'CLOSED')+' · '+s.bus+' · ENG 1 '+feedSource(0)+' · ENG 2 '+feedSource(1):'Load an EP demo to view live fuel flow.';
 }
